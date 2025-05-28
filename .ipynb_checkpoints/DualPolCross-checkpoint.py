@@ -20,7 +20,7 @@ class DualPolCross():
     def __init__(self, index, h, l, d, w, capacitor_connector_w, capacitor_connector_h, capacitor_finger_number_v, capacitor_finger_number_h, 
                  capacitor_finger_width, capacitor_finger_gap, coupling_capacitor_v_length, coupling_capacitor_h_length, coupling_capacitor_w, 
                  coupling_capacitor_connector_h, absorber_choke_d, absorber_choke_h, absorber_choke_s, absorber_choke_w, capacitor_offset,
-                 capacitor_finger_extra_end_gap=0.0, capacitor_size=0.0):
+                 capacitor_finger_extra_end_gap=0.0, capacitor_size=0.0, capacitor_s=10.0):
 
         self.index = index
         self.h = h
@@ -45,11 +45,14 @@ class DualPolCross():
         self.capacitor_offset = capacitor_offset
         self.overlap_distance = 5.0 # micron
         # hidden parameters
+        default_capacitor_size = (self.l*0.5+self.absorber_choke_d+2.0*self.absorber_choke_w+self.absorber_choke_s)*2.0
         if capacitor_size == 0.0:
-            self.capacitor_size = (self.l*0.5+self.absorber_choke_d+2.0*self.absorber_choke_w+self.absorber_choke_s)*2.0
+            self.capacitor_size = default_capacitor_size
         else:
+            if default_capacitor_size > capacitor_size:
+                print("Warning: capacitor_size is smaller than default (default={:.1f}um)".format(default_capacitor_size))
             self.capacitor_size = capacitor_size
-        self.capacitor_s = 10.0
+        self.capacitor_s = capacitor_s
         self.capacitor_finger_length = self.capacitor_size - self.capacitor_finger_gap - 2.0*self.capacitor_connector_w - self.capacitor_finger_extra_end_gap
         self.coupling_capacitor_connector_w = 20.0
 
@@ -119,9 +122,9 @@ class DualPolCross():
         self.__draw_capacitor_h()
         self.__draw_coupling_capacitor_v()
         self.__draw_coupling_capacitor_h()
-        #self.__draw_center()
-        #self.__draw_index()
-        #self.__draw_absorber_area()
+        self.__draw_center()
+        self.__draw_index()
+        self.__draw_absorber_area()
 
         '''
         # merge all the polygons of the pixel layer and draw a single polyline

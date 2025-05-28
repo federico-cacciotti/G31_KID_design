@@ -81,14 +81,14 @@ def circularTriangleLattice(radius, pitch, element_dimension, rotation=0, centra
     ax0.set_xlabel('x position [microns]')
     ax0.set_ylabel('y position [microns]')
     ax0.set_aspect('equal')
-    fp = FontProperties(family='Helvetica', style='normal', weight='light')
+    #fp = FontProperties(family='Helvetica', style='normal', weight='light')
     # draw squares
     for i, (xi, yi, ri) in enumerate(zip(x, y, r)):
         rectangle = Rectangle((xi-element_dimension*0.5, yi-element_dimension*0.5), element_dimension, element_dimension,
                               edgecolor='black', fill=False, linewidth=0.5)
         ax0.add_patch(rectangle)
         
-        tp = TextPath((xi-element_dimension*0.5, yi-element_dimension*0.25), "{:d}".format(i), size=element_dimension*0.5, prop=fp)
+        tp = TextPath((xi-element_dimension*0.5, yi-element_dimension*0.25), "{:d}".format(i), size=element_dimension*0.5)#, prop=fp)
         ax0.add_patch(PathPatch(tp, color="black"))
     
     # draw circle of radius = radius
@@ -162,14 +162,14 @@ def circularSquareLattice(radius, pitch, element_dimension, rotation=0):
     ax0.set_xlabel('x position [microns]')
     ax0.set_ylabel('y position [microns]')
     ax0.set_aspect('equal')
-    fp = FontProperties(family='Helvetica', style='normal', weight='light')
+    #fp = FontProperties(family='Helvetica', style='normal', weight='light')
     # draw squares
     for i, (xi, yi, ri) in enumerate(zip(x, y, r)):
         rectangle = Rectangle((xi-element_dimension*0.5, yi-element_dimension*0.5), element_dimension, element_dimension,
                               edgecolor='black', fill=False, linewidth=0.5)
         ax0.add_patch(rectangle)
         
-        tp = TextPath((xi-element_dimension*0.5, yi-element_dimension*0.25), "{:d}".format(i), size=element_dimension*0.5, prop=fp)
+        tp = TextPath((xi-element_dimension*0.5, yi-element_dimension*0.25), "{:d}".format(i), size=element_dimension*0.5)#, prop=fp)
         ax0.add_patch(PathPatch(tp, color="black"))
     
     # draw circle of radius = radius
@@ -245,14 +245,14 @@ def squareTriangleLattice(pitch, nx_elements, ny_elements, element_dimension, ro
     ax0.set_xlabel('x position [microns]')
     ax0.set_ylabel('y position [microns]')
     ax0.set_aspect('equal')
-    fp = FontProperties(family='Helvetica', style='normal', weight='light')
+    #fp = FontProperties(family='Helvetica', style='normal', weight='light')
     # draw squares
     for i, (xi, yi, ri) in enumerate(zip(x, y, r)):
         rectangle = Rectangle((xi-element_dimension*0.5, yi-element_dimension*0.5), element_dimension, element_dimension,
                               edgecolor='black', fill=False, linewidth=0.5)
         ax0.add_patch(rectangle)
         
-        tp = TextPath((xi-element_dimension*0.5, yi-element_dimension*0.25), "{:d}".format(i), size=element_dimension*0.5, prop=fp)
+        tp = TextPath((xi-element_dimension*0.5, yi-element_dimension*0.25), "{:d}".format(i), size=element_dimension*0.5)#, prop=fp)
         ax0.add_patch(PathPatch(tp, color="black"))
     
     
